@@ -4,8 +4,7 @@ A simple, easy-to-use lexer generator that can parse generic syntax into token s
 
 
 ```rust
-use luxor::{TokenDefinition, TokenMatch};
-use luxor_macros::Tokenize;
+use luxor::{TokenDefinition, Tokenize, TokenMatch};
 
 // --------- Define your language tokens ------
 #[derive(Tokenize, Debug, Clone, Copy)]

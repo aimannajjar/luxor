@@ -7,5 +7,5 @@ readme.workspace = true
 repository.workspace = true
 license.workspace = true
 
-[dev-dependencies]
+[dependencies]
 luxor-macros = { workspace = true }

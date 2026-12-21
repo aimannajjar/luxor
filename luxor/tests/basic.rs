@@ -1,5 +1,4 @@
-use luxor::{TokenDefinition, TokenMatch};
-use luxor_macros::Tokenize;
+use luxor::{TokenDefinition, Tokenize, TokenMatch};
 
 #[test]
 pub fn test_lexer() -> Result<(), Box<dyn std::error::Error>> {
