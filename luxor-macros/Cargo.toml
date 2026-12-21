@@ -1,6 +1,6 @@
 [package]
-name = "simple-lexer-macros"
-description = "Procedural macros for simple-lexer crate"
+name = "luxor-macros"
+description = "Procedural macros for luxor crate"
 version.workspace = true
 edition.workspace = true
 readme.workspace = true

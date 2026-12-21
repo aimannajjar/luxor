@@ -117,11 +117,11 @@ fn expand_derive(input: &DeriveInput) -> syn::Result<proc_macro2::TokenStream> {
             #(#keyword_defintions),*
         ];
 
-        use ::simple_lexer::{Lex, Lexer, Tokenizer};
+        use ::luxor::{Lex, Lexer, Tokenizer};
 
         impl<'a> Tokenizer<'a, #enum_name> for Lexer<'a, #enum_name> {
 
-            fn next_token(&mut self) -> Result<TokenMatch<'a, #enum_name>, ::simple_lexer::Error> {
+            fn next_token(&mut self) -> Result<TokenMatch<'a, #enum_name>, ::luxor::Error> {
                 // consume whitespaces
                 while let Some(c) = self.peek_char()
                     && c.is_whitespace()
@@ -130,7 +130,7 @@ fn expand_derive(input: &DeriveInput) -> syn::Result<proc_macro2::TokenStream> {
                 }
 
                 if self.peek_char().is_none() {
-                    return Err(::simple_lexer::Error::EOF);
+                    return Err(::luxor::Error::EOF);
                 }
 
                 let tok = self.scan_token()?;
@@ -152,7 +152,7 @@ fn expand_derive(input: &DeriveInput) -> syn::Result<proc_macro2::TokenStream> {
                 }).is_some()
             }
 
-            fn scan_token(&mut self) -> Result<TokenMatch<'a, #enum_name>, ::simple_lexer::Error> {
+            fn scan_token(&mut self) -> Result<TokenMatch<'a, #enum_name>, ::luxor::Error> {
                 let string_definition: Option<TokenDefinition<#enum_name>> = #string_definition;
                 let dec_def: Option<TokenDefinition<#enum_name>> = #dec_definition;
                 let hex_def: Option<TokenDefinition<#enum_name>> = #hex_definition;
@@ -192,9 +192,9 @@ fn expand_derive(input: &DeriveInput) -> syn::Result<proc_macro2::TokenStream> {
                         str_token_len += 1
                     }
 
-                    let end = self.peek_char_at(str_token_len).ok_or(::simple_lexer::Error::UnterminatedStringLiteral)?;
+                    let end = self.peek_char_at(str_token_len).ok_or(::luxor::Error::UnterminatedStringLiteral)?;
                     if end != '"' {
-                        return Err(::simple_lexer::Error::UnterminatedStringLiteral)
+                        return Err(::luxor::Error::UnterminatedStringLiteral)
                     }
 
                     return Ok(TokenMatch {
@@ -212,7 +212,7 @@ fn expand_derive(input: &DeriveInput) -> syn::Result<proc_macro2::TokenStream> {
                             let mut hex_len = 2;
                             while let Some(c) = self.peek_char_at(hex_len) && ! Self::is_delimiter(c) {
                                 if !c.is_digit(16) {
-                                    return Err(::simple_lexer::Error::InvalidHex)
+                                    return Err(::luxor::Error::InvalidHex)
                                 }
                                 hex_len += 1
                             }
@@ -228,7 +228,7 @@ fn expand_derive(input: &DeriveInput) -> syn::Result<proc_macro2::TokenStream> {
                                let mut dec_len = 1;
                                while let Some(c) = self.peek_char_at(dec_len) && ! Self::is_delimiter(c) {
                                    if !c.is_digit(10) {
-                                       return Err(::simple_lexer::Error::InvalidDecimal)
+                                       return Err(::luxor::Error::InvalidDecimal)
                                    }
                                    dec_len += 1
                                }
@@ -286,7 +286,7 @@ fn expand_derive(input: &DeriveInput) -> syn::Result<proc_macro2::TokenStream> {
                     })
                 }
 
-                return Err(::simple_lexer::Error::NoMatch);
+                return Err(::luxor::Error::NoMatch);
             }
         }
 

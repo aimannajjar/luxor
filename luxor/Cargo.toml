@@ -1,5 +1,5 @@
 [package]
-name = "simple-lexer"
+name = "luxor"
 description.workspace = true
 version.workspace = true
 edition.workspace = true
@@ -8,4 +8,4 @@ repository.workspace = true
 license.workspace = true
 
 [dev-dependencies]
-simple-lexer-macros = { workspace = true }
+luxor-macros = { workspace = true }

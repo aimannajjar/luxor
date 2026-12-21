@@ -1,11 +1,11 @@
-# simple-lexer
+# Luxor
 
 A simple, easy-to-use lexer generator that can parse generic syntax into token stream:
 
 
 ```rust
-use simple_lexer::{TokenDefinition, TokenMatch};
-use simple_lexer_macros::Tokenize;
+use luxor::{TokenDefinition, TokenMatch};
+use luxor_macros::Tokenize;
 
 // --------- Define your language tokens ------
 #[derive(Tokenize, Debug, Clone, Copy)]
@@ -60,7 +60,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     loop {
         match lexer.next_token() {
             Ok(token) => println!("Token: {:?} = {:?} ", token.token_type, token.slice),
-            Err(e) if e == simple_lexer::Error::EOF => break,
+            Err(e) if e == luxor::Error::EOF => break,
             Err(e) => {
                 println!("Error: {}", e);
                 return Err(e.into());
