@@ -1,0 +1,16 @@
+[package]
+name = "simple-lexer-macros"
+description = "Procedural macros for simple-lexer crate"
+version.workspace = true
+edition.workspace = true
+readme.workspace = true
+repository.workspace = true
+license.workspace = true
+
+[dependencies]
+proc-macro2 = "1.0.107"
+quote = "1.0.47"
+syn = { version = "3.0.10", features = ["derive"] }
+
+[lib]
+proc-macro = true
