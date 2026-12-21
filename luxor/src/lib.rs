@@ -2,7 +2,7 @@
 
 use core::fmt;
 use std::{iter::Peekable, marker::PhantomData, str::Chars};
-pub use luxor_macros::Tokenize;
+pub use luxor_macros::Luxor;
 
 pub trait Tokenizer<'a, O> {
     fn scan_token(&mut self) -> Result<TokenMatch<'a, O>, Error>;

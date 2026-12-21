@@ -4,12 +4,12 @@ resolver = "2"
 
 [workspace.package]
 description = "A simple lexer generator to parse syntax into tokens; implemented as easy-to-use enum derive style"
-version = "0.1.1"
+version = "0.1.2"
 edition = "2024"
 readme = "README.md"
 repository = "https://github.com/aimannajjar/luxor"
 license = "Apache-2.0"
 
 [workspace.dependencies]
-luxor-macros = { version = "0.1.0", path = "./luxor-macros" }
+luxor-macros = { version = "0.1.2", path = "./luxor-macros" }
 

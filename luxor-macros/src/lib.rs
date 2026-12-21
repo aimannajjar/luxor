@@ -2,7 +2,7 @@ use proc_macro::TokenStream;
 use quote::quote;
 use syn::{Data, DeriveInput, parse_macro_input};
 
-#[proc_macro_derive(Tokenize, attributes(token))]
+#[proc_macro_derive(Luxor, attributes(token))]
 pub fn derive_tokenize(input: TokenStream) -> TokenStream {
     let mut input = parse_macro_input!(input as DeriveInput);
     expand_derive(&mut input)
@@ -15,7 +15,7 @@ fn expand_derive(input: &DeriveInput) -> syn::Result<proc_macro2::TokenStream> {
     let Data::Enum(data) = &input.data else {
         return Err(syn::Error::new_spanned(
             &input.ident,
-            "Tokenize only supports enums",
+            "Luxor only supports enums",
         ));
     };
 
@@ -108,6 +108,9 @@ fn expand_derive(input: &DeriveInput) -> syn::Result<proc_macro2::TokenStream> {
     let id_definition = id_definition.unwrap_or(quote! { None });
 
     Ok(quote! {
+        const _: () = {
+
+        use ::luxor::{Lex, Tokenizer, TokenDefinition, TokenMatch};
 
         const DELIMITER_DEFINITIONS: [TokenDefinition<#enum_name>; #delimiter_count] = [
             #(#delimiter_defintions),*
@@ -117,7 +120,6 @@ fn expand_derive(input: &DeriveInput) -> syn::Result<proc_macro2::TokenStream> {
             #(#keyword_defintions),*
         ];
 
-        use ::luxor::{Lex, Lexer, Tokenizer};
 
         impl<'a> Tokenizer<'a, #enum_name> for Lexer<'a, #enum_name> {
 
@@ -290,5 +292,6 @@ fn expand_derive(input: &DeriveInput) -> syn::Result<proc_macro2::TokenStream> {
             }
         }
 
+        };
     })
 }

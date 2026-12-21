@@ -4,10 +4,10 @@ A simple, easy-to-use lexer generator that can parse generic syntax into token s
 
 
 ```rust
-use luxor::{TokenDefinition, Tokenize, TokenMatch};
+use luxor::{Luxor, Lex, Lexer, Tokenizer};
 
 // --------- Define your language tokens ------
-#[derive(Tokenize, Debug, Clone, Copy)]
+#[derive(Luxor, Debug, Clone, Copy)]
 pub enum TokenType {
     /* Keywords */
     #[token(keyword = "import")]

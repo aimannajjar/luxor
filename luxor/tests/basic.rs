@@ -1,9 +1,9 @@
-use luxor::{TokenDefinition, Tokenize, TokenMatch};
+use luxor::{Luxor, Lex, Lexer, Tokenizer};
 
 #[test]
 pub fn test_lexer() -> Result<(), Box<dyn std::error::Error>> {
     let src = " OUTPUT_FORMAT SECTION; MyDoc = { \"This is a string literal\", 0xdeadbeef 2024 }";
-    let mut lexer: Lexer<'_, TestTokenType> = Lexer::from_source(src);
+    let mut lexer  = Lexer::from_source(src);
 
     let token = lexer.next_token()?;
     assert_eq!(token.token_type, TestTokenType::OutputFormat);
@@ -53,7 +53,7 @@ pub fn test_lexer() -> Result<(), Box<dyn std::error::Error>> {
 }
 
 /// TokenType defines the actual list of tokens we are looking for during a scan
-#[derive(Debug, Tokenize, PartialEq, Eq, Clone, Copy)]
+#[derive(Debug, Luxor, PartialEq, Eq, Clone, Copy)]
 #[allow(dead_code)]
 pub enum TestTokenType {
     /* Keywords */
