@@ -1,6 +1,8 @@
 # Luxor
 
-A simple, easy-to-use lexer generator that can parse generic syntax into token stream:
+A simple, easy-to-use lexer generator that can split generic source string into token stream.
+
+You can also see an example of a ELF linker using luxor to parse linker scripts here: #[elf-linker/parser.rs](https://github.com/aimannajjar/elf-linker/blob/main/src/script/parser.rs)
 
 
 ```rust
@@ -90,5 +92,11 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     Ok(())
 }
 
+```
+
+The crate is available on crates.io registry and can be installed as follows:
+
+```sh
+cargo add luxor
 ```
 

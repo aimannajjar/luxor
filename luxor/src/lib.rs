@@ -1,8 +1,8 @@
 #![doc = include_str!("../README.md")]
 
 use core::fmt;
-use std::{iter::Peekable, marker::PhantomData, str::Chars};
 pub use luxor_macros::Luxor;
+use std::{iter::Peekable, marker::PhantomData, str::Chars};
 
 pub trait Tokenizer<'a, O> {
     fn scan_token(&mut self) -> Result<TokenMatch<'a, O>, Error>;
@@ -49,6 +49,8 @@ pub struct Lexer<'src, O> {
     source: &'src str,
     iter: Peekable<Chars<'src>>,
     position: usize,
+    line: usize,
+    column: usize,
     _marker: PhantomData<O>,
 }
 
@@ -58,6 +60,10 @@ pub trait Lex<'a, O> {
     fn next_char(&mut self) -> Option<char>;
     fn peek_char_at(&mut self, offset: usize) -> Option<char>;
     fn peek_slice(&self, len: usize) -> Option<&'a str>;
+    fn position(&self) -> usize;
+    fn source(&self) -> &str;
+    fn line(&self) -> usize;
+    fn column(&self) -> usize;
     fn from_source(source: &'a str) -> Self;
 }
 
@@ -67,9 +73,27 @@ impl<'a, O> Lex<'a, O> for Lexer<'a, O> {
         Self {
             source,
             position: 0,
+            line: 0,
+            column: 0,
             iter: source.chars().peekable(),
             _marker: PhantomData,
         }
+    }
+
+    fn position(&self) -> usize {
+        self.position
+    }
+
+    fn line(&self) -> usize {
+        self.line
+    }
+
+    fn column(&self) -> usize {
+        self.column
+    }
+
+    fn source(&self) -> &str {
+        &self.source
     }
 
     fn peek_char(&mut self) -> Option<char> {
@@ -86,15 +110,22 @@ impl<'a, O> Lex<'a, O> for Lexer<'a, O> {
 
     fn advance(&mut self, len: usize) {
         if len == 0 {
-            return
+            return;
         }
         self.position = (self.position + len).clamp(0, self.source.len());
+        self.column += len;
         self.iter.nth(len - 1);
     }
 
     fn next_char(&mut self) -> Option<char> {
         match self.iter.next() {
             Some(c) => {
+                self.column += 1;
+                if c == '\n' {
+                    self.line += 1;
+                    self.column = 0;
+                }
+
                 self.position += 1;
                 Some(c)
             }
