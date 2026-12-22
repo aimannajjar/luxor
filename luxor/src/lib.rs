@@ -21,7 +21,7 @@ pub enum TokenDefinition<T> {
     Identifier(T),
 }
 
-#[derive(Debug)]
+#[derive(Debug, Clone, Copy)]
 pub struct TokenMatch<'a, T> {
     pub token_type: T,
     pub slice: &'a str,

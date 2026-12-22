@@ -2,7 +2,7 @@
 
 A simple, easy-to-use lexer generator that can split generic source string into token stream.
 
-You can also see an example of a ELF linker using luxor to parse linker scripts here: #[elf-linker/parser.rs](https://github.com/aimannajjar/elf-linker/blob/main/src/script/parser.rs)
+Below is a simple example. You can also see an example of a recursive descent parser with error reporting that uses Luxor here: [elf-linker/parser.rs](https://github.com/aimannajjar/elf-linker/blob/main/src/script/parser.rs)
 
 
 ```rust
