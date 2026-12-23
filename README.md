@@ -9,7 +9,7 @@ Below is a simple example. You can also see an example of a recursive descent pa
 use luxor::{Luxor, Lex, Lexer, Tokenizer};
 
 // --------- Define your language tokens ------
-#[derive(Luxor, Debug, Clone, Copy)]
+#[derive(Luxor, Debug, Clone, Copy, PartialEq, Eq)]
 pub enum TokenType {
     /* Keywords */
     #[token(keyword = "import")]
@@ -46,6 +46,11 @@ pub enum TokenType {
 
     #[token(identifier)]
     Identifier,
+
+    /* Marker Tokens */
+    #[token(eof)] // optional - if unset, it will return EOF as an error
+    EOF,
+
 }
 
 // ----------- Using the Lexer ------------
@@ -60,8 +65,9 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let mut lexer = Lexer::from_source(src);
     loop {
         match lexer.next_token() {
+            Ok(token) if token.token_type == TokenType::EOF => break,
             Ok(token) => println!("Token: {:?} = {:?} ", token.token_type, token.slice),
-            Err(e) if e == luxor::Error::EOF => break,
+            Err(e) if e == luxor::Error::EOF => break, // only needed if you haven't defined an EOF token
             Err(e) => {
                 println!("Error: {}", e);
                 return Err(e.into());

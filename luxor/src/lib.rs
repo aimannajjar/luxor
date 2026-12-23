@@ -19,6 +19,7 @@ pub enum TokenDefinition<T> {
     LiteralDecimal(T),
     LiteralHex(T),
     Identifier(T),
+    EOF(T),
 }
 
 #[derive(Debug, Clone, Copy)]
@@ -27,7 +28,7 @@ pub struct TokenMatch<'a, T> {
     pub slice: &'a str,
 }
 
-#[derive(Debug, PartialEq, PartialOrd, Eq, Ord)]
+#[derive(Debug, PartialEq, PartialOrd, Eq, Ord, Clone, Copy)]
 pub enum Error {
     NoMatch,
     UnterminatedStringLiteral,

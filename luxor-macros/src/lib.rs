@@ -26,6 +26,7 @@ fn expand_derive(input: &DeriveInput) -> syn::Result<proc_macro2::TokenStream> {
     let mut id_definition = None;
     let mut hex_definition = None;
     let mut dec_definition = None;
+    let mut eof_definition = None;
     for variant in &data.variants {
         let token_attr = variant
             .attrs
@@ -88,6 +89,17 @@ fn expand_derive(input: &DeriveInput) -> syn::Result<proc_macro2::TokenStream> {
                         Some(TokenDefinition::LiteralDecimal(#enum_name::#variant_name))
                     });
                 } else if meta.path.is_ident("identifier") {
+                    // identifiers are just passed through
+                } else if meta.path.is_ident("eof") {
+                    if eof_definition.is_some() {
+                        return Err(syn::Error::new_spanned(
+                            meta.path,
+                            "cannot have multiple EOF token types",
+                        ));
+                    }
+                    eof_definition = Some(quote! {
+                        Some(TokenDefinition::EOF(#enum_name::#variant_name))
+                    });
                 } else {
                     return Err(meta.error("unsupported token class"));
                 }
@@ -106,6 +118,7 @@ fn expand_derive(input: &DeriveInput) -> syn::Result<proc_macro2::TokenStream> {
     let hex_definition = hex_definition.unwrap_or(quote! { None });
     let dec_definition = dec_definition.unwrap_or(quote! { None });
     let id_definition = id_definition.unwrap_or(quote! { None });
+    let eof_definition = eof_definition.unwrap_or(quote! { None });
 
     Ok(quote! {
         const _: () = {
@@ -124,6 +137,7 @@ fn expand_derive(input: &DeriveInput) -> syn::Result<proc_macro2::TokenStream> {
         impl<'a> Tokenizer<'a, #enum_name> for Lexer<'a, #enum_name> {
 
             fn next_token(&mut self) -> Result<TokenMatch<'a, #enum_name>, ::luxor::Error> {
+                let eof_definition: Option<TokenDefinition<#enum_name>> = #eof_definition;
                 // consume whitespaces
                 while let Some(c) = self.peek_char()
                     && c.is_whitespace()
@@ -132,7 +146,15 @@ fn expand_derive(input: &DeriveInput) -> syn::Result<proc_macro2::TokenStream> {
                 }
 
                 if self.peek_char().is_none() {
-                    return Err(::luxor::Error::EOF);
+                    if let Some(eof_def) = eof_definition && 
+                        let TokenDefinition::EOF(eof_type) = eof_def {
+                        return Ok(TokenMatch {
+                            token_type: eof_type,
+                            slice: &"\0",
+                        });
+                    } else {
+                        return Err(::luxor::Error::EOF);
+                    }
                 }
 
                 let tok = self.scan_token()?;
@@ -280,7 +302,7 @@ fn expand_derive(input: &DeriveInput) -> syn::Result<proc_macro2::TokenStream> {
 
 
                 // Must be an identiifer
-                if let Some(id_def) = id_def && 
+                if let Some(id_def) = id_def &&
                     let TokenDefinition::Identifier(id_type) = id_def {
                     return Ok(TokenMatch {
                         token_type: id_type,
