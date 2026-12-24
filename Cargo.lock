@@ -4,14 +4,14 @@ version = 4
 
 [[package]]
 name = "luxor"
-version = "0.1.5"
+version = "0.1.6"
 dependencies = [
  "luxor-macros",
 ]
 
 [[package]]
 name = "luxor-macros"
-version = "0.1.5"
+version = "0.1.6"
 dependencies = [
  "proc-macro2",
  "quote",

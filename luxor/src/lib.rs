@@ -57,6 +57,7 @@ pub struct Lexer<'src, O> {
 
 pub trait Lex<'a, O> {
     fn peek_char(&mut self) -> Option<char>;
+    fn char_at(&self, index: usize) -> Option<char>;
     fn advance(&mut self, len: usize);
     fn next_char(&mut self) -> Option<char>;
     fn peek_char_at(&mut self, offset: usize) -> Option<char>;
@@ -102,11 +103,21 @@ impl<'a, O> Lex<'a, O> for Lexer<'a, O> {
     }
 
     fn peek_char_at(&mut self, offset: usize) -> Option<char> {
-        self.source.chars().nth(self.position + offset)
+        self.char_at(self.position + offset)
     }
 
     fn peek_slice(&self, len: usize) -> Option<&'a str> {
         self.source.get(self.position..self.position + len)
+    }
+
+    fn char_at(&self, index: usize) -> Option<char> {
+        if let Some(c) = self.source.as_bytes().get(index) {
+            let c = *c as char;
+            assert!(c.is_ascii(), "Luxor only supports ASCII charset currently");
+            Some(c)
+        } else {
+            None
+        }
     }
 
     fn advance(&mut self, len: usize) {
@@ -125,6 +136,8 @@ impl<'a, O> Lex<'a, O> for Lexer<'a, O> {
                 if c == '\n' {
                     self.line += 1;
                     self.column = 0;
+                } else if !c.is_ascii() {
+                    panic!("Luxor only supports ASCII charset currently")
                 }
 
                 self.position += 1;
