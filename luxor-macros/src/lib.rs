@@ -146,7 +146,7 @@ fn expand_derive(input: &DeriveInput) -> syn::Result<proc_macro2::TokenStream> {
                 }
 
                 if self.peek_char().is_none() {
-                    if let Some(eof_def) = eof_definition && 
+                    if let Some(eof_def) = eof_definition &&
                         let TokenDefinition::EOF(eof_type) = eof_def {
                         return Ok(TokenMatch {
                             token_type: eof_type,
@@ -230,7 +230,7 @@ fn expand_derive(input: &DeriveInput) -> syn::Result<proc_macro2::TokenStream> {
                 // Maybe a number
                 if let Some(c) = self.peek_char() && c.is_digit(10) {
                     // let's check if it's a hexadecmial
-                    if let Some(c) = self.peek_char_at(1) && c == 'x' &&
+                    if c == '0' && let Some(c) = self.peek_char_at(1) && c == 'x' &&
                        let Some(hex_def) = hex_def &&
                        let TokenDefinition::LiteralHex(hex_type) = hex_def {
                             let mut hex_len = 2;
